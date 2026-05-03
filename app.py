@@ -10,7 +10,7 @@ import csv
 from datetime import datetime
 import uuid
 from dotenv import load_dotenv
-from google import genai
+from groq import Groq
 
 load_dotenv()
 
@@ -22,13 +22,13 @@ PATIENTS_DB = 'data/patients.csv'
 SCANS_DB = 'data/scans.csv'
 HISTORY_DB = 'data/history.csv'
 
-GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY')
-if GEMINI_API_KEY:
-    gemini_client = genai.Client(api_key=GEMINI_API_KEY)
-    print("✓ Gemini configured successfully!")
+GROQ_API_KEY = os.environ.get('GROQ_API_KEY')
+if GROQ_API_KEY:
+    groq_client = Groq(api_key=GROQ_API_KEY)
+    print("✓ Groq configured successfully!")
 else:
-    gemini_client = None
-    print("⚠ GEMINI_API_KEY not found.")
+    groq_client = None
+    print("⚠ GROQ_API_KEY not found.")
 
 def init_databases():
     os.makedirs('data', exist_ok=True)
@@ -68,7 +68,7 @@ def calculate_age(dob_str):
 
 
 def generate_clinical_interpretation(patient, scan_result, confidence, previous_scans):
-    if not gemini_client:
+    if not groq_client:
         return None
 
     age = calculate_age(patient.get('date_of_birth', ''))
@@ -106,13 +106,13 @@ Your interpretation should cover:
 Write in a professional but accessible clinical tone. Do not use bullet points - output a single flowing paragraph."""
 
     try:
-        response = gemini_client.models.generate_content(
-            model='gemini-2.0-flash',
-            contents=prompt
+        response = groq_client.chat.completions.create(
+            model='llama-3.3-70b-versatile',
+            messages=[{'role': 'user', 'content': prompt}]
         )
-        return response.text.strip()
+        return response.choices[0].message.content.strip()
     except Exception as e:
-        print(f"Gemini API error: {e}")
+        print(f"Groq API error: {e}")
         return None
 
 
