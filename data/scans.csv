@@ -1,3 +1,11 @@
 scan_id,patient_id,scan_date,result,confidence,notes
 75eb82e0,6e3c3f3a,2026-03-22 14:20:13,Cancerous,74.51,
-76f347c4,6e3c3f3a,2026-04-05 14:29:50,Cancerous,84.12,
+52f05f27,6e3c3f3a,2026-04-19 15:10:19,Cancerous,75.18,
+5fcc5cca,6e3c3f3a,2026-04-19 15:11:40,Cancerous,75.18,
+569fd35a,6e3c3f3a,2026-04-19 15:25:23,Cancerous,84.12,
+ea24ce0f,6e3c3f3a,2026-04-19 15:26:58,Cancerous,84.12,
+bd4d8bfe,6e3c3f3a,2026-05-03 14:18:11,Cancerous,51.1,
+7b7666ef,6e3c3f3a,2026-05-03 14:24:43,Cancerous,51.1,
+dc1984a2,6e3c3f3a,2026-05-03 14:27:35,Cancerous,51.1,
+a5ded8bb,6e3c3f3a,2026-05-03 14:29:50,Cancerous,51.1,
+30cc9ca0,6e3c3f3a,2026-05-03 14:41:41,Cancerous,51.1,

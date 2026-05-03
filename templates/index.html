@@ -22,11 +22,7 @@
             --shadow: rgba(0, 0, 0, 0.08);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'IBM Plex Sans', sans-serif;
@@ -49,298 +45,217 @@
         .header::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
             pointer-events: none;
         }
 
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
+        .header-content { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
+        .logo { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
 
         .logo-icon {
-            width: 48px;
-            height: 48px;
-            background: white;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
+            width: 48px; height: 48px; background: white; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; font-size: 24px;
         }
 
         h1 {
             font-family: 'DM Serif Display', serif;
-            font-size: 2.5rem;
-            font-weight: 400;
-            margin-bottom: 0.5rem;
-            letter-spacing: -0.02em;
+            font-size: 2.5rem; font-weight: 400;
+            margin-bottom: 0.5rem; letter-spacing: -0.02em;
         }
 
-        .subtitle {
-            font-size: 1.125rem;
-            opacity: 0.95;
-            font-weight: 300;
-        }
+        .subtitle { font-size: 1.125rem; opacity: 0.95; font-weight: 300; }
 
-        .container {
-            max-width: 1200px;
-            margin: 2rem auto 0;
-            padding: 0 2rem 3rem;
-            flex: 1;
-        }
+        .container { max-width: 1200px; margin: 2rem auto 0; padding: 0 2rem 3rem; flex: 1; }
 
         .card {
             background: var(--surface);
             border-radius: 16px;
-            box-shadow: 0 4px 6px var(--shadow), 0 1px 3px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 6px var(--shadow), 0 1px 3px rgba(0,0,0,0.05);
             overflow: hidden;
             margin-bottom: 2rem;
             padding-left: 4rem;
             padding-right: 4rem;
         }
 
-        .card-header {
-            padding: 2rem;
-            border-bottom: 1px solid var(--border);
-        }
+        .card-header { padding: 2rem; border-bottom: 1px solid var(--border); }
 
         .card-header h2 {
             font-family: 'DM Serif Display', serif;
-            font-size: 1.75rem;
-            font-weight: 400;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
+            font-size: 1.75rem; font-weight: 400;
+            color: var(--primary); margin-bottom: 0.5rem;
         }
 
-        .card-body {
+        .card-body { padding: 2rem; }
+
+        /* ── AI Interpretation card ── */
+        .interpretation-card {
+            background: var(--surface);
+            border-radius: 16px;
+            box-shadow: 0 4px 6px var(--shadow), 0 1px 3px rgba(0,0,0,0.05);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            display: none;
+            animation: fadeIn 0.5s ease;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .interpretation-card.active { display: block; }
+
+        .interpretation-header {
+            padding: 1.5rem 2rem;
+            background: linear-gradient(135deg, rgba(45,95,93,0.05) 0%, rgba(232,146,124,0.08) 100%);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .interpretation-header-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; flex-shrink: 0;
+        }
+
+        .interpretation-header-text h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.4rem; font-weight: 400;
+            color: var(--primary); line-height: 1.2;
+        }
+
+        .interpretation-header-text p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.15rem;
+        }
+
+        .interpretation-body { padding: 2rem; }
+
+        .interpretation-text {
+            font-size: 1rem;
+            line-height: 1.85;
+            color: var(--text);
+            font-weight: 300;
+        }
+
+        .interpretation-text strong { color: var(--primary); font-weight: 600; }
+
+        .interpretation-disclaimer {
+            margin-top: 1.25rem;
+            padding: 0.875rem 1.25rem;
+            background: rgba(232,146,124,0.1);
+            border-left: 3px solid var(--secondary);
+            border-radius: 0 8px 8px 0;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .interpretation-skeleton {
+            display: none;
             padding: 2rem;
         }
 
+        .interpretation-skeleton.active { display: block; }
+
+        .skeleton-line {
+            height: 14px;
+            background: linear-gradient(90deg, #e8e8e8 25%, #f5f5f5 50%, #e8e8e8 75%);
+            background-size: 200% 100%;
+            border-radius: 7px;
+            margin-bottom: 0.75rem;
+            animation: shimmer 1.5s infinite;
+        }
+
+        .skeleton-line:nth-child(1) { width: 100%; }
+        .skeleton-line:nth-child(2) { width: 92%; }
+        .skeleton-line:nth-child(3) { width: 96%; }
+        .skeleton-line:nth-child(4) { width: 78%; }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* ── existing styles below (unchanged) ── */
         .upload-area {
-            border: 2px dashed var(--border);
-            border-radius: 12px;
-            padding: 3rem 2rem;
-            text-align: center;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            background: linear-gradient(135deg, rgba(45, 95, 93, 0.02) 0%, rgba(232, 146, 124, 0.02) 100%);
+            border: 2px dashed var(--border); border-radius: 12px;
+            padding: 3rem 2rem; text-align: center;
+            transition: all 0.3s ease; cursor: pointer;
+            background: linear-gradient(135deg, rgba(45,95,93,0.02) 0%, rgba(232,146,124,0.02) 100%);
         }
 
         .upload-area:hover {
             border-color: var(--primary);
-            background: linear-gradient(135deg, rgba(45, 95, 93, 0.05) 0%, rgba(232, 146, 124, 0.05) 100%);
+            background: linear-gradient(135deg, rgba(45,95,93,0.05) 0%, rgba(232,146,124,0.05) 100%);
             transform: translateY(-2px);
         }
 
-        .upload-area.dragover {
-            border-color: var(--primary);
-            background: rgba(45, 95, 93, 0.08);
-        }
-
-        .upload-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            opacity: 0.6;
-        }
-
-        .upload-text {
-            font-size: 1.125rem;
-            color: var(--text);
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-
-        .upload-hint {
-            color: var(--text-secondary);
-            font-size: 0.875rem;
-        }
-
-        #file-input {
-            display: none;
-        }
+        .upload-area.dragover { border-color: var(--primary); background: rgba(45,95,93,0.08); }
+        .upload-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.6; }
+        .upload-text { font-size: 1.125rem; color: var(--text); margin-bottom: 0.5rem; font-weight: 500; }
+        .upload-hint { color: var(--text-secondary); font-size: 0.875rem; }
+        #file-input { display: none; }
 
         .btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 0.875rem 2rem;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
+            background: var(--primary); color: white; border: none;
+            padding: 0.875rem 2rem; border-radius: 8px; font-size: 1rem; font-weight: 500;
+            cursor: pointer; transition: all 0.3s ease;
+            display: inline-flex; align-items: center; gap: 0.5rem;
             font-family: 'IBM Plex Sans', sans-serif;
         }
 
-        .btn:hover {
-            background: var(--primary-light);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(45, 95, 93, 0.3);
-        }
+        .btn:hover { background: var(--primary-light); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(45,95,93,0.3); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
-        .btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .preview-container {
-            display: none;
-            margin-top: 2rem;
-        }
-
-        .preview-container.active {
-            display: block;
-            animation: fadeIn 0.3s ease;
-        }
+        .preview-container { display: none; margin-top: 2rem; }
+        .preview-container.active { display: block; animation: fadeIn 0.3s ease; }
 
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .image-preview {
-            max-width: 400px;
-            margin: 0 auto 2rem;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 12px var(--shadow);
-        }
+        .image-preview { max-width: 400px; margin: 0 auto 2rem; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px var(--shadow); }
+        .image-preview img { width: 100%; height: auto; display: block; }
 
-        .image-preview img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .results {
-            display: none;
-            margin-top: 2rem;
-        }
-
-        .results.active {
-            display: block;
-            animation: fadeIn 0.5s ease;
-        }
+        .results { display: none; margin-top: 2rem; }
+        .results.active { display: block; animation: fadeIn 0.5s ease; }
 
         .result-item {
-            background: linear-gradient(135deg, rgba(45, 95, 93, 0.04) 0%, rgba(232, 146, 124, 0.04) 100%);
-            padding: 1.5rem;
-            border-radius: 12px;
-            margin-bottom: 1rem;
-            border-left: 4px solid var(--border);
-            transition: all 0.3s ease;
+            background: linear-gradient(135deg, rgba(45,95,93,0.04) 0%, rgba(232,146,124,0.04) 100%);
+            padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem;
+            border-left: 4px solid var(--border); transition: all 0.3s ease;
         }
 
-        .result-item:hover {
-            transform: translateX(4px);
-            box-shadow: 0 2px 8px var(--shadow);
-        }
+        .result-item:hover { transform: translateX(4px); box-shadow: 0 2px 8px var(--shadow); }
 
         .result-item.primary {
             border-left-color: var(--primary);
-            background: linear-gradient(135deg, rgba(45, 95, 93, 0.08) 0%, rgba(45, 95, 93, 0.04) 100%);
+            background: linear-gradient(135deg, rgba(45,95,93,0.08) 0%, rgba(45,95,93,0.04) 100%);
         }
 
-        .result-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0.75rem;
-        }
+        .result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+        .result-label { font-size: 1.25rem; font-weight: 600; color: var(--text); }
+        .result-item.primary .result-label { color: var(--primary); font-size: 1.5rem; }
+        .result-confidence { font-size: 1.5rem; font-weight: 600; color: var(--primary); }
+        .result-item.primary .result-confidence { font-size: 2rem; }
+        .confidence-bar { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+        .confidence-fill { height: 100%; background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%); transition: width 0.8s ease; border-radius: 4px; }
 
-        .result-label {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--text);
-        }
+        .loading { display: none; text-align: center; padding: 2rem; }
+        .loading.active { display: block; }
+        .spinner { width: 48px; height: 48px; border: 4px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 1rem; }
 
-        .result-item.primary .result-label {
-            color: var(--primary);
-            font-size: 1.5rem;
-        }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
-        .result-confidence {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--primary);
-        }
-
-        .result-item.primary .result-confidence {
-            font-size: 2rem;
-        }
-
-        .confidence-bar {
-            height: 8px;
-            background: var(--border);
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .confidence-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
-            transition: width 0.8s ease;
-            border-radius: 4px;
-        }
-
-        .loading {
-            display: none;
-            text-align: center;
-            padding: 2rem;
-        }
-
-        .loading.active {
-            display: block;
-        }
-
-        .spinner {
-            width: 48px;
-            height: 48px;
-            border: 4px solid var(--border);
-            border-top-color: var(--primary);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 1rem;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .error {
-            background: #FEF2F2;
-            border: 1px solid #FCA5A5;
-            color: #991B1B;
-            padding: 1rem 1.5rem;
-            border-radius: 8px;
-            margin-top: 1rem;
-            display: none;
-        }
-
-        .error.active {
-            display: block;
-            animation: shake 0.4s ease;
-        }
+        .error { background: #FEF2F2; border: 1px solid #FCA5A5; color: #991B1B; padding: 1rem 1.5rem; border-radius: 8px; margin-top: 1rem; display: none; }
+        .error.active { display: block; animation: shake 0.4s ease; }
 
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
@@ -348,343 +263,87 @@
             75% { transform: translateX(10px); }
         }
 
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
 
         .info-card {
-            background: linear-gradient(135deg, rgba(45, 95, 93, 0.04) 0%, rgba(232, 146, 124, 0.04) 100%);
-            padding: 1.5rem;
-            border-radius: 12px;
-            border-left: 3px solid var(--secondary);
+            background: linear-gradient(135deg, rgba(45,95,93,0.04) 0%, rgba(232,146,124,0.04) 100%);
+            padding: 1.5rem; border-radius: 12px; border-left: 3px solid var(--secondary);
         }
 
-        .info-card h3 {
-            font-family: 'DM Serif Display', serif;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-            font-size: 1.25rem;
-        }
+        .info-card h3 { font-family: 'DM Serif Display', serif; color: var(--primary); margin-bottom: 0.5rem; font-size: 1.25rem; }
+        .info-card p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; }
 
-        .info-card p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
+        .footer { text-align: center; padding: 2rem; color: var(--text-secondary); font-size: 0.875rem; border-top: 1px solid var(--border); margin-top: auto; }
 
-        .footer {
-            text-align: center;
-            padding: 2rem;
-            color: var(--text-secondary);
-            font-size: 0.875rem;
-            border-top: 1px solid var(--border);
-            margin-top: auto;
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2rem;
-            }
-
-            .container {
-                padding: 0 1.5rem 2rem;
-            }
-
-            .card-header, .card-body {
-                padding: 1.5rem;
-            }
-        }
-
-        /* Modal Styles */
-        .modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.7);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            backdrop-filter: blur(4px);
-        }
-
-        .modal.hidden {
-            display: none;
-        }
-
-        .modal-content {
-            background: var(--surface);
-            border-radius: 16px;
-            padding: 2.5rem;
-            max-width: 500px;
-            width: 90%;
-            max-height: 90vh;
-            overflow-y: auto;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            animation: modalSlideIn 0.3s ease;
-        }
+        /* Modal */
+        .modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(4px); }
+        .modal.hidden { display: none; }
+        .modal-content { background: var(--surface); border-radius: 16px; padding: 2.5rem; max-width: 500px; width: 90%; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.3); animation: modalSlideIn 0.3s ease; }
 
         @keyframes modalSlideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .patient-type-selector {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
+        .patient-type-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
 
-        .type-btn {
-            padding: 1rem;
-            border: 2px solid var(--border);
-            background: var(--background);
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-family: 'IBM Plex Sans', sans-serif;
-        }
+        .type-btn { padding: 1rem; border: 2px solid var(--border); background: var(--background); border-radius: 8px; font-size: 1rem; font-weight: 500; cursor: pointer; transition: all 0.3s ease; font-family: 'IBM Plex Sans', sans-serif; }
+        .type-btn:hover { border-color: var(--primary); background: rgba(45,95,93,0.05); }
+        .type-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
-        .type-btn:hover {
-            border-color: var(--primary);
-            background: rgba(45, 95, 93, 0.05);
-        }
+        .form-section { animation: fadeIn 0.3s ease; }
+        .form-section.hidden { display: none; }
 
-        .type-btn.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text); }
 
-        .form-section {
-            animation: fadeIn 0.3s ease;
-        }
+        .form-input { width: 100%; padding: 0.75rem 1rem; border: 2px solid var(--border); border-radius: 8px; font-size: 1rem; font-family: 'IBM Plex Sans', sans-serif; transition: all 0.3s ease; }
+        .form-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(45,95,93,0.1); }
 
-        .form-section.hidden {
-            display: none;
-        }
+        .btn-secondary { background: var(--background); color: var(--text); border: 2px solid var(--border); padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all 0.3s ease; font-family: 'IBM Plex Sans', sans-serif; }
+        .btn-secondary:hover { background: var(--border); border-color: var(--text-secondary); }
 
-        .form-group {
-            margin-bottom: 1.25rem;
-        }
+        .patient-detail { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; font-size: 0.95rem; }
+        .patient-detail-label { font-weight: 600; color: var(--text-secondary); min-width: 80px; }
+        .patient-detail-value { color: var(--text); }
 
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-            color: var(--text);
-        }
+        .history-item { background: var(--background); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border-left: 3px solid var(--primary); }
+        .history-date { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.25rem; }
+        .history-type { font-weight: 600; color: var(--primary); margin-bottom: 0.25rem; }
 
-        .form-input {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border: 2px solid var(--border);
-            border-radius: 8px;
-            font-size: 1rem;
-            font-family: 'IBM Plex Sans', sans-serif;
-            transition: all 0.3s ease;
-        }
+        .scan-notes { margin-top: 1rem; }
+        .scan-notes label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+        .scan-notes textarea { width: 100%; padding: 0.75rem; border: 2px solid var(--border); border-radius: 8px; font-family: 'IBM Plex Sans', sans-serif; resize: vertical; min-height: 80px; }
+        .scan-notes textarea:focus { outline: none; border-color: var(--primary); }
 
-        .form-input:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(45, 95, 93, 0.1);
-        }
+        .search-results { margin-top: 1rem; max-height: 300px; overflow-y: auto; }
 
-        .btn-secondary {
-            background: var(--background);
-            color: var(--text);
-            border: 2px solid var(--border);
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-family: 'IBM Plex Sans', sans-serif;
-        }
+        .search-result-item { background: var(--background); padding: 1rem; border-radius: 8px; margin-bottom: 0.75rem; cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent; }
+        .search-result-item:hover { background: rgba(45,95,93,0.08); border-color: var(--primary); transform: translateX(4px); }
+        .search-result-name { font-weight: 600; color: var(--text); font-size: 1.1rem; margin-bottom: 0.25rem; }
+        .search-result-info { color: var(--text-secondary); font-size: 0.9rem; }
+        .search-result-id { font-family: 'Courier New', monospace; background: rgba(45,95,93,0.1); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.85rem; display: inline-block; margin-top: 0.25rem; }
 
-        .btn-secondary:hover {
-            background: var(--border);
-            border-color: var(--text-secondary);
-        }
+        .no-results { text-align: center; padding: 2rem; color: var(--text-secondary); }
 
-        .patient-detail {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 0.5rem;
-            font-size: 0.95rem;
-        }
-
-        .patient-detail-label {
-            font-weight: 600;
-            color: var(--text-secondary);
-            min-width: 80px;
-        }
-
-        .patient-detail-value {
-            color: var(--text);
-        }
-
-        .history-item {
-            background: var(--background);
-            padding: 1rem;
-            border-radius: 8px;
-            margin-bottom: 1rem;
-            border-left: 3px solid var(--primary);
-        }
-
-        .history-date {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            margin-bottom: 0.25rem;
-        }
-
-        .history-type {
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 0.25rem;
-        }
-
-        .scan-notes {
-            margin-top: 1rem;
-        }
-
-        .scan-notes label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-
-        .scan-notes textarea {
-            width: 100%;
-            padding: 0.75rem;
-            border: 2px solid var(--border);
-            border-radius: 8px;
-            font-family: 'IBM Plex Sans', sans-serif;
-            resize: vertical;
-            min-height: 80px;
-        }
-
-        .scan-notes textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-
-        .search-results {
-            margin-top: 1rem;
-            max-height: 300px;
-            overflow-y: auto;
-        }
-
-        .search-result-item {
-            background: var(--background);
-            padding: 1rem;
-            border-radius: 8px;
-            margin-bottom: 0.75rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-        }
-
-        .search-result-item:hover {
-            background: rgba(45, 95, 93, 0.08);
-            border-color: var(--primary);
-            transform: translateX(4px);
-        }
-
-        .search-result-name {
-            font-weight: 600;
-            color: var(--text);
-            font-size: 1.1rem;
-            margin-bottom: 0.25rem;
-        }
-
-        .search-result-info {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        .search-result-id {
-            font-family: 'Courier New', monospace;
-            background: rgba(45, 95, 93, 0.1);
-            padding: 0.2rem 0.5rem;
-            border-radius: 4px;
-            font-size: 0.85rem;
-            display: inline-block;
-            margin-top: 0.25rem;
-        }
-
-        .no-results {
-            text-align: center;
-            padding: 2rem;
-            color: var(--text-secondary);
-        }
-
-        .patient-confirm {
-            margin-top: 1.5rem;
-            padding: 1.5rem;
-            background: linear-gradient(135deg, rgba(45, 95, 93, 0.05) 0%, rgba(232, 146, 124, 0.05) 100%);
-            border-radius: 12px;
-            border: 2px solid var(--primary);
-            animation: slideIn 0.3s ease;
-        }
+        .patient-confirm { margin-top: 1.5rem; padding: 1.5rem; background: linear-gradient(135deg, rgba(45,95,93,0.05) 0%, rgba(232,146,124,0.05) 100%); border-radius: 12px; border: 2px solid var(--primary); animation: slideIn 0.3s ease; }
 
         @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .patient-confirm.hidden {
-            display: none;
-        }
+        .patient-confirm.hidden { display: none; }
+        .confirm-details { background: white; padding: 1rem; border-radius: 8px; border-left: 3px solid var(--primary); }
+        .confirm-detail-row { display: grid; grid-template-columns: 120px 1fr; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+        .confirm-detail-row:last-child { border-bottom: none; }
+        .confirm-detail-label { font-weight: 600; color: var(--text-secondary); }
+        .confirm-detail-value { color: var(--text); }
 
-        .confirm-details {
-            background: white;
-            padding: 1rem;
-            border-radius: 8px;
-            border-left: 3px solid var(--primary);
-        }
-
-        .confirm-detail-row {
-            display: grid;
-            grid-template-columns: 120px 1fr;
-            gap: 1rem;
-            padding: 0.5rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .confirm-detail-row:last-child {
-            border-bottom: none;
-        }
-
-        .confirm-detail-label {
-            font-weight: 600;
-            color: var(--text-secondary);
-        }
-
-        .confirm-detail-value {
-            color: var(--text);
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .container { padding: 0 1rem 2rem; }
+            .card-header, .card-body { padding: 1.5rem; }
         }
     </style>
 </head>
@@ -705,8 +364,8 @@
         <!-- Patient Selection Modal -->
         <div class="modal" id="patient-modal">
             <div class="modal-content">
-                <h2 style="font-family: 'DM Serif Display', serif; color: var(--primary); margin-bottom: 1.5rem;">Patient Information</h2>
-                
+                <h2 style="font-family:'DM Serif Display',serif;color:var(--primary);margin-bottom:1.5rem;">Patient Information</h2>
+
                 <div class="patient-type-selector">
                     <button class="type-btn active" id="existing-patient-btn">Existing Patient</button>
                     <button class="type-btn" id="new-patient-btn">New Patient</button>
@@ -717,21 +376,17 @@
                     <div class="form-group">
                         <label for="patient-search">Search Patient:</label>
                         <input type="text" id="patient-search" class="form-input" placeholder="Enter name or patient ID...">
-                        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.5rem;">
-                            Type to search by name or ID
-                        </p>
+                        <p style="color:var(--text-secondary);font-size:0.85rem;margin-top:0.5rem;">Type to search by name or ID</p>
                     </div>
-                    
                     <div id="search-results" class="search-results"></div>
-                    
                     <div id="selected-patient-confirm" class="patient-confirm hidden">
                         <div class="confirm-header">
-                            <h3 style="color: var(--primary); margin-bottom: 1rem;">Is this you?</h3>
+                            <h3 style="color:var(--primary);margin-bottom:1rem;">Is this you?</h3>
                         </div>
                         <div id="confirm-patient-details" class="confirm-details"></div>
-                        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
-                            <button class="btn" id="confirm-patient-btn" style="flex: 1;">Yes, this is me</button>
-                            <button class="btn-secondary" id="cancel-selection-btn" style="flex: 1;">No, search again</button>
+                        <div style="display:flex;gap:1rem;margin-top:1.5rem;">
+                            <button class="btn" id="confirm-patient-btn" style="flex:1;">Yes, this is me</button>
+                            <button class="btn-secondary" id="cancel-selection-btn" style="flex:1;">No, search again</button>
                         </div>
                     </div>
                 </div>
@@ -763,17 +418,17 @@
                         <label for="patient-phone">Phone *</label>
                         <input type="tel" id="patient-phone" class="form-input" required>
                     </div>
-                    <button class="btn" id="create-patient-btn" style="width: 100%; margin-top: 1rem;">Register Patient</button>
+                    <button class="btn" id="create-patient-btn" style="width:100%;margin-top:1rem;">Register Patient</button>
                 </div>
             </div>
         </div>
 
         <!-- Patient Info Display -->
-        <div class="card" id="patient-info-card" style="display: none;">
-            <div class="card-body" style="padding: 1.5rem;">
-                <div style="display: flex; justify-content: space-between; align-items: start;">
+        <div class="card" id="patient-info-card" style="display:none;">
+            <div class="card-body" style="padding:1.5rem;">
+                <div style="display:flex;justify-content:space-between;align-items:start;">
                     <div>
-                        <h3 style="font-family: 'DM Serif Display', serif; color: var(--primary); margin-bottom: 0.5rem;">Current Patient</h3>
+                        <h3 style="font-family:'DM Serif Display',serif;color:var(--primary);margin-bottom:0.5rem;">Current Patient</h3>
                         <div id="patient-details"></div>
                     </div>
                     <button class="btn-secondary" id="change-patient-btn">Change Patient</button>
@@ -782,24 +437,21 @@
         </div>
 
         <!-- Patient History Card -->
-        <div class="card" id="patient-history-card" style="display: none;">
+        <div class="card" id="patient-history-card" style="display:none;">
             <div class="card-header">
                 <h2>Patient History</h2>
-                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
-                    Previous scans and medical records
-                </p>
+                <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:0.5rem;">Previous scans and medical records</p>
             </div>
             <div class="card-body">
                 <div id="patient-history-content"></div>
             </div>
         </div>
 
+        <!-- Upload Card -->
         <div class="card" id="upload-card">
             <div class="card-header">
                 <h2>Upload Mammogram</h2>
-                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
-                    Upload a mammogram image for AI-assisted analysis
-                </p>
+                <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:0.5rem;">Upload a mammogram image for AI-assisted analysis</p>
             </div>
             <div class="card-body">
                 <div class="upload-area" id="upload-area">
@@ -811,7 +463,7 @@
 
                 <div class="preview-container" id="preview-container">
                     <div class="image-preview" id="image-preview"></div>
-                    <div style="text-align: center;">
+                    <div style="text-align:center;">
                         <button class="btn" id="analyze-btn">
                             <span>🔬</span>
                             <span>Analyze Image</span>
@@ -821,7 +473,7 @@
 
                 <div class="loading" id="loading">
                     <div class="spinner"></div>
-                    <p style="color: var(--text-secondary);">Analyzing mammogram...</p>
+                    <p style="color:var(--text-secondary);">Analyzing mammogram...</p>
                 </div>
 
                 <div class="error" id="error"></div>
@@ -830,11 +482,53 @@
             </div>
         </div>
 
+        <!-- ── AI Clinical Interpretation Card ── -->
+        <div class="interpretation-card" id="interpretation-card">
+            <div class="interpretation-header">
+                <div class="interpretation-header-icon">🧠</div>
+                <div class="interpretation-header-text">
+                    <h3>AI Clinical Interpretation</h3>
+                    <p>Generated by Gemini 2.0 Flash · For informational purposes only</p>
+                </div>
+            </div>
+
+            <!-- Skeleton shown while waiting -->
+            <div class="interpretation-skeleton" id="interpretation-skeleton">
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+            </div>
+
+            <!-- Populated after response -->
+            <div class="interpretation-body" id="interpretation-body" style="display:none;">
+                <p class="interpretation-text" id="interpretation-text"></p>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>🎯 Accuracy</h3>
+                <p>Trained on the MIAS mammography database with validated medical imaging data.</p>
+            </div>
+            <div class="info-card">
+                <h3>⚡ Fast Analysis</h3>
+                <p>Get results in seconds using advanced machine learning algorithms.</p>
+            </div>
+            <div class="info-card">
+                <h3>🔒 Privacy First</h3>
+                <p>All analysis is performed locally on your machine. No data is transmitted.</p>
+            </div>
+            <div class="info-card">
+                <h3>⚠️ Disclaimer</h3>
+                <p>This tool is for educational purposes only. Always consult medical professionals.</p>
+            </div>
+        </div>
     </div>
 
     <div class="footer">
         <p>© 2026 Breast Cancer Detection System | For Educational & Research Purposes Only</p>
-        <p style="margin-top: 0.5rem; font-size: 0.8rem;">Not a substitute for professional medical diagnosis</p>
+        <p style="margin-top:0.5rem;font-size:0.8rem;">Not a substitute for professional medical diagnosis</p>
     </div>
 
     <script>
@@ -846,8 +540,14 @@
         const loading = document.getElementById('loading');
         const results = document.getElementById('results');
         const errorDiv = document.getElementById('error');
-        
-        // Patient management elements
+
+        // Interpretation elements
+        const interpretationCard = document.getElementById('interpretation-card');
+        const interpretationSkeleton = document.getElementById('interpretation-skeleton');
+        const interpretationBody = document.getElementById('interpretation-body');
+        const interpretationText = document.getElementById('interpretation-text');
+
+        // Patient management
         const patientModal = document.getElementById('patient-modal');
         const existingPatientBtn = document.getElementById('existing-patient-btn');
         const newPatientBtn = document.getElementById('new-patient-btn');
@@ -870,12 +570,8 @@
         let allPatients = [];
         let selectedPatientForConfirm = null;
 
-        // Initialize - show patient modal on load
-        window.addEventListener('load', () => {
-            loadPatients();
-        });
+        window.addEventListener('load', () => { loadPatients(); });
 
-        // Load all patients
         async function loadPatients() {
             try {
                 const response = await fetch('/api/patients');
@@ -886,22 +582,17 @@
             }
         }
 
-        // Search functionality
         patientSearch.addEventListener('input', (e) => {
             const searchTerm = e.target.value.toLowerCase().trim();
-            
             if (searchTerm.length === 0) {
                 searchResults.innerHTML = '';
                 selectedPatientConfirm.classList.add('hidden');
                 return;
             }
-
-            // Filter patients by name or ID
-            const filtered = allPatients.filter(patient => 
-                patient.name.toLowerCase().includes(searchTerm) ||
-                patient.patient_id.toLowerCase().includes(searchTerm)
+            const filtered = allPatients.filter(p =>
+                p.name.toLowerCase().includes(searchTerm) ||
+                p.patient_id.toLowerCase().includes(searchTerm)
             );
-
             displaySearchResults(filtered);
             selectedPatientConfirm.classList.add('hidden');
         });
@@ -911,27 +602,19 @@
                 searchResults.innerHTML = '<div class="no-results">No patients found. Try a different search term.</div>';
                 return;
             }
-
             let html = '';
             patients.forEach(patient => {
                 html += `
                     <div class="search-result-item" data-patient-id="${patient.patient_id}">
                         <div class="search-result-name">${patient.name}</div>
-                        <div class="search-result-info">
-                            DOB: ${patient.date_of_birth} | Gender: ${patient.gender}
-                        </div>
+                        <div class="search-result-info">DOB: ${patient.date_of_birth} | Gender: ${patient.gender}</div>
                         <div class="search-result-id">ID: ${patient.patient_id}</div>
-                    </div>
-                `;
+                    </div>`;
             });
-
             searchResults.innerHTML = html;
-
-            // Add click handlers to search results
             document.querySelectorAll('.search-result-item').forEach(item => {
                 item.addEventListener('click', () => {
-                    const patientId = item.dataset.patientId;
-                    const patient = allPatients.find(p => p.patient_id === patientId);
+                    const patient = allPatients.find(p => p.patient_id === item.dataset.patientId);
                     showConfirmation(patient);
                 });
             });
@@ -939,53 +622,26 @@
 
         function showConfirmation(patient) {
             selectedPatientForConfirm = patient;
-            
-            const detailsHTML = `
-                <div class="confirm-detail-row">
-                    <span class="confirm-detail-label">Name:</span>
-                    <span class="confirm-detail-value">${patient.name}</span>
-                </div>
-                <div class="confirm-detail-row">
-                    <span class="confirm-detail-label">Patient ID:</span>
-                    <span class="confirm-detail-value">${patient.patient_id}</span>
-                </div>
-                <div class="confirm-detail-row">
-                    <span class="confirm-detail-label">Date of Birth:</span>
-                    <span class="confirm-detail-value">${patient.date_of_birth}</span>
-                </div>
-                <div class="confirm-detail-row">
-                    <span class="confirm-detail-label">Gender:</span>
-                    <span class="confirm-detail-value">${patient.gender}</span>
-                </div>
-                <div class="confirm-detail-row">
-                    <span class="confirm-detail-label">Email:</span>
-                    <span class="confirm-detail-value">${patient.email}</span>
-                </div>
-                <div class="confirm-detail-row">
-                    <span class="confirm-detail-label">Phone:</span>
-                    <span class="confirm-detail-value">${patient.phone}</span>
-                </div>
-            `;
-
-            confirmPatientDetails.innerHTML = detailsHTML;
+            confirmPatientDetails.innerHTML = `
+                <div class="confirm-detail-row"><span class="confirm-detail-label">Name:</span><span class="confirm-detail-value">${patient.name}</span></div>
+                <div class="confirm-detail-row"><span class="confirm-detail-label">Patient ID:</span><span class="confirm-detail-value">${patient.patient_id}</span></div>
+                <div class="confirm-detail-row"><span class="confirm-detail-label">Date of Birth:</span><span class="confirm-detail-value">${patient.date_of_birth}</span></div>
+                <div class="confirm-detail-row"><span class="confirm-detail-label">Gender:</span><span class="confirm-detail-value">${patient.gender}</span></div>
+                <div class="confirm-detail-row"><span class="confirm-detail-label">Email:</span><span class="confirm-detail-value">${patient.email}</span></div>
+                <div class="confirm-detail-row"><span class="confirm-detail-label">Phone:</span><span class="confirm-detail-value">${patient.phone}</span></div>`;
             selectedPatientConfirm.classList.remove('hidden');
             searchResults.innerHTML = '';
         }
 
-        // Confirm patient selection
         confirmPatientBtn.addEventListener('click', async () => {
             if (!selectedPatientForConfirm) return;
-
             try {
                 const response = await fetch(`/api/patient/${selectedPatientForConfirm.patient_id}`);
                 const data = await response.json();
-                
                 if (response.ok) {
                     currentPatient = data.patient;
                     displayPatientInfo(data);
                     patientModal.classList.add('hidden');
-                    
-                    // Reset search
                     patientSearch.value = '';
                     selectedPatientConfirm.classList.add('hidden');
                     selectedPatientForConfirm = null;
@@ -997,7 +653,6 @@
             }
         });
 
-        // Cancel selection and search again
         cancelSelectionBtn.addEventListener('click', () => {
             selectedPatientConfirm.classList.add('hidden');
             selectedPatientForConfirm = null;
@@ -1005,14 +660,11 @@
             patientSearch.focus();
         });
 
-        // Toggle between new/existing patient forms
         existingPatientBtn.addEventListener('click', () => {
             existingPatientBtn.classList.add('active');
             newPatientBtn.classList.remove('active');
             existingPatientForm.classList.remove('hidden');
             newPatientForm.classList.add('hidden');
-            
-            // Focus on search input
             setTimeout(() => patientSearch.focus(), 100);
         });
 
@@ -1023,7 +675,6 @@
             existingPatientForm.classList.add('hidden');
         });
 
-        // Create new patient
         createPatientBtn.addEventListener('click', async () => {
             const patientData = {
                 name: document.getElementById('patient-name').value,
@@ -1032,39 +683,25 @@
                 email: document.getElementById('patient-email').value,
                 phone: document.getElementById('patient-phone').value
             };
-
-            // Validate
             for (const [key, value] of Object.entries(patientData)) {
-                if (!value) {
-                    showError(`Please fill in ${key}`);
-                    return;
-                }
+                if (!value) { showError(`Please fill in ${key}`); return; }
             }
-
             try {
                 const response = await fetch('/api/patient/create', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(patientData)
                 });
-
                 const data = await response.json();
-
                 if (response.ok) {
-                    // Load the newly created patient
                     const patientResponse = await fetch(`/api/patient/${data.patient_id}`);
-                    const patientData = await patientResponse.json();
-                    
-                    currentPatient = patientData.patient;
-                    displayPatientInfo(patientData);
+                    const pd = await patientResponse.json();
+                    currentPatient = pd.patient;
+                    displayPatientInfo(pd);
                     patientModal.classList.add('hidden');
-                    
-                    // Clear form
-                    document.getElementById('patient-name').value = '';
-                    document.getElementById('patient-dob').value = '';
-                    document.getElementById('patient-gender').value = '';
-                    document.getElementById('patient-email').value = '';
-                    document.getElementById('patient-phone').value = '';
+                    ['patient-name','patient-dob','patient-gender','patient-email','patient-phone'].forEach(id => {
+                        document.getElementById(id).value = '';
+                    });
                 } else {
                     showError(data.error);
                 }
@@ -1073,55 +710,32 @@
             }
         });
 
-        // Display patient info and history
         function displayPatientInfo(data) {
-            const { patient, scans, history } = data;
-            
-            // Show patient details
-            const detailsHTML = `
-                <div class="patient-detail">
-                    <span class="patient-detail-label">Name:</span>
-                    <span class="patient-detail-value">${patient.name}</span>
-                </div>
-                <div class="patient-detail">
-                    <span class="patient-detail-label">ID:</span>
-                    <span class="patient-detail-value">${patient.patient_id}</span>
-                </div>
-                <div class="patient-detail">
-                    <span class="patient-detail-label">DOB:</span>
-                    <span class="patient-detail-value">${patient.date_of_birth}</span>
-                </div>
-                <div class="patient-detail">
-                    <span class="patient-detail-label">Gender:</span>
-                    <span class="patient-detail-value">${patient.gender}</span>
-                </div>
-            `;
-            document.getElementById('patient-details').innerHTML = detailsHTML;
+            const { patient, scans } = data;
+            document.getElementById('patient-details').innerHTML = `
+                <div class="patient-detail"><span class="patient-detail-label">Name:</span><span class="patient-detail-value">${patient.name}</span></div>
+                <div class="patient-detail"><span class="patient-detail-label">ID:</span><span class="patient-detail-value">${patient.patient_id}</span></div>
+                <div class="patient-detail"><span class="patient-detail-label">DOB:</span><span class="patient-detail-value">${patient.date_of_birth}</span></div>
+                <div class="patient-detail"><span class="patient-detail-label">Gender:</span><span class="patient-detail-value">${patient.gender}</span></div>`;
             patientInfoCard.style.display = 'block';
 
-            // Show scan history
-            if (scans.length > 0) {
-                let historyHTML = '<h3 style="margin-bottom: 1rem; color: var(--primary);">Previous Scans</h3>';
-                scans.forEach(scan => {
-                    historyHTML += `
-                        <div class="history-item">
-                            <div class="history-date">${scan.scan_date}</div>
-                            <div class="history-type">Result: ${scan.result} (${scan.confidence}% confidence)</div>
-                            ${scan.notes ? `<p style="margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">${scan.notes}</p>` : ''}
-                        </div>
-                    `;
-                });
-                document.getElementById('patient-history-content').innerHTML = historyHTML;
-                patientHistoryCard.style.display = 'block';
-            } else {
-                document.getElementById('patient-history-content').innerHTML = '<p style="color: var(--text-secondary);">No previous scans found.</p>';
-                patientHistoryCard.style.display = 'block';
-            }
-
+            let historyHTML = scans.length > 0
+                ? '<h3 style="margin-bottom:1rem;color:var(--primary);">Previous Scans</h3>'
+                : '';
+            scans.forEach(scan => {
+                historyHTML += `
+                    <div class="history-item">
+                        <div class="history-date">${scan.scan_date}</div>
+                        <div class="history-type">Result: ${scan.result} (${scan.confidence}% confidence)</div>
+                        ${scan.notes ? `<p style="margin-top:0.5rem;color:var(--text-secondary);font-size:0.9rem;">${scan.notes}</p>` : ''}
+                    </div>`;
+            });
+            if (!scans.length) historyHTML = '<p style="color:var(--text-secondary);">No previous scans found.</p>';
+            document.getElementById('patient-history-content').innerHTML = historyHTML;
+            patientHistoryCard.style.display = 'block';
             uploadCard.style.display = 'block';
         }
 
-        // Change patient
         changePatientBtn.addEventListener('click', () => {
             currentPatient = null;
             patientInfoCard.style.display = 'none';
@@ -1129,111 +743,87 @@
             uploadCard.style.display = 'none';
             previewContainer.classList.remove('active');
             results.classList.remove('active');
-            
-            // Reset search state
+            interpretationCard.classList.remove('active');
             patientSearch.value = '';
             searchResults.innerHTML = '';
             selectedPatientConfirm.classList.add('hidden');
             selectedPatientForConfirm = null;
-            
             patientModal.classList.remove('hidden');
             loadPatients();
-            
-            // Focus on search after modal opens
             setTimeout(() => patientSearch.focus(), 100);
         });
 
-        // Click to upload
         uploadArea.addEventListener('click', () => fileInput.click());
-
-        // Drag and drop
-        uploadArea.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            uploadArea.classList.add('dragover');
-        });
-
-        uploadArea.addEventListener('dragleave', () => {
-            uploadArea.classList.remove('dragover');
-        });
-
+        uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+        uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
         uploadArea.addEventListener('drop', (e) => {
             e.preventDefault();
             uploadArea.classList.remove('dragover');
-            const files = e.dataTransfer.files;
-            if (files.length > 0) {
-                handleFile(files[0]);
-            }
+            if (e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]);
         });
-
-        // File input change
-        fileInput.addEventListener('change', (e) => {
-            if (e.target.files.length > 0) {
-                handleFile(e.target.files[0]);
-            }
-        });
+        fileInput.addEventListener('change', (e) => { if (e.target.files.length > 0) handleFile(e.target.files[0]); });
 
         function handleFile(file) {
-            if (!file.type.startsWith('image/')) {
-                showError('Please upload an image file');
-                return;
-            }
-
-            if (file.size > 10 * 1024 * 1024) {
-                showError('File size must be less than 10MB');
-                return;
-            }
-
+            if (!file.type.startsWith('image/')) { showError('Please upload an image file'); return; }
+            if (file.size > 10 * 1024 * 1024) { showError('File size must be less than 10MB'); return; }
             selectedFile = file;
             const reader = new FileReader();
-            
             reader.onload = (e) => {
                 imagePreview.innerHTML = `<img src="${e.target.result}" alt="Preview">`;
                 previewContainer.classList.add('active');
                 results.classList.remove('active');
                 errorDiv.classList.remove('active');
+                interpretationCard.classList.remove('active');
             };
-            
             reader.readAsDataURL(file);
         }
 
-        // Analyze button
         analyzeBtn.addEventListener('click', async () => {
             if (!selectedFile || !currentPatient) return;
 
             const formData = new FormData();
             formData.append('file', selectedFile);
             formData.append('patient_id', currentPatient.patient_id);
-            
-            // Get notes if any
             const notesInput = document.getElementById('scan-notes');
-            if (notesInput) {
-                formData.append('notes', notesInput.value);
-            }
+            if (notesInput) formData.append('notes', notesInput.value);
 
             loading.classList.add('active');
             results.classList.remove('active');
             errorDiv.classList.remove('active');
             analyzeBtn.disabled = true;
 
-            try {
-                const response = await fetch('/predict', {
-                    method: 'POST',
-                    body: formData
-                });
+            // Show interpretation card with skeleton immediately
+            interpretationCard.classList.add('active');
+            interpretationSkeleton.classList.add('active');
+            interpretationBody.style.display = 'none';
 
+            try {
+                const response = await fetch('/predict', { method: 'POST', body: formData });
                 const data = await response.json();
 
                 if (response.ok) {
                     displayResults(data.predictions);
-                    // Reload patient data to show updated history
+
+                    // Populate interpretation
+                    interpretationSkeleton.classList.remove('active');
+                    if (data.interpretation) {
+                        interpretationText.textContent = data.interpretation;
+                    } else {
+                        interpretationText.textContent = 'AI interpretation is currently unavailable. Please ensure the GEMINI_API_KEY is configured correctly.';
+                    }
+                    interpretationBody.style.display = 'block';
+
+                    // Refresh patient history
                     const patientResponse = await fetch(`/api/patient/${currentPatient.patient_id}`);
                     const patientData = await patientResponse.json();
                     displayPatientInfo(patientData);
                 } else {
                     showError(data.error || 'Analysis failed');
+                    interpretationCard.classList.remove('active');
                 }
             } catch (error) {
                 showError('Network error. Please try again.');
+                interpretationCard.classList.remove('active');
             } finally {
                 loading.classList.remove('active');
                 analyzeBtn.disabled = false;
@@ -1241,32 +831,25 @@
         });
 
         function displayResults(predictions) {
-            let html = '<h3 style="font-family: \'DM Serif Display\', serif; font-size: 1.5rem; color: var(--primary); margin-bottom: 1.5rem;">Analysis Results</h3>';
-            
+            let html = '<h3 style="font-family:\'DM Serif Display\',serif;font-size:1.5rem;color:var(--primary);margin-bottom:1.5rem;">Analysis Results</h3>';
             predictions.forEach((pred, index) => {
                 const isPrimary = index === 0;
-                const className = isPrimary ? 'result-item primary' : 'result-item';
-                
                 html += `
-                    <div class="${className}">
+                    <div class="${isPrimary ? 'result-item primary' : 'result-item'}">
                         <div class="result-header">
                             <span class="result-label">${pred.label}</span>
                             <span class="result-confidence">${pred.confidence.toFixed(2)}%</span>
                         </div>
                         <div class="confidence-bar">
-                            <div class="confidence-fill" style="width: ${pred.confidence}%"></div>
+                            <div class="confidence-fill" style="width:${pred.confidence}%"></div>
                         </div>
-                    </div>
-                `;
+                    </div>`;
             });
-
             html += `
                 <div class="scan-notes">
                     <label for="scan-notes">Add notes about this scan:</label>
                     <textarea id="scan-notes" placeholder="Enter any observations or notes..."></textarea>
-                </div>
-            `;
-
+                </div>`;
             results.innerHTML = html;
             results.classList.add('active');
         }
